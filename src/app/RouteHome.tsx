@@ -37,6 +37,14 @@ const ModuleIcon: React.FC<{ icon: HubModuleMeta['icon'] }> = ({ icon }) => {
       </svg>
     );
   }
+  if (icon === 'book') {
+    return (
+      <svg className="hub-tool-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M6 8.5C9 7 14 7 18 9.5C22 7 27 7 30 8.5V27.5C27 26 22 26 18 28.5C14 26 9 26 6 27.5V8.5Z" />
+        <line x1="18" y1="9.5" x2="18" y2="28.5" />
+      </svg>
+    );
+  }
   return (
     <svg className="hub-tool-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <rect x="6" y="7" width="24" height="4" rx="1" />
@@ -51,15 +59,15 @@ export const RouteHome: React.FC<RouteHomeProps> = ({ onNavigate }) => (
   <div className="hub-route-scroll">
     <div className="hub-route-inner">
       <div className="hub-route-hero">
-        <div className="hub-route-kicker">工程化模块 · 四器合璧</div>
+        <div className="hub-route-kicker">工程化模块 · 五器合璧</div>
         <h1 className="hub-route-title">六爻学习工作台</h1>
         <p className="hub-route-lead">
-          十课基础已全部通关。四个研习模块均为独立源码组件，按需分 chunk 懒加载；切换离开旺衰 3D 时自动卸载释放渲染资源。
+          十课基础已全部通关。五个研习模块均为独立源码组件，按需分 chunk 懒加载；切换离开旺衰 3D 时自动卸载释放渲染资源。
         </p>
       </div>
 
       <div className="hub-sec-divider">
-        <span className="hub-sec-divider-label">四大研习器具</span>
+        <span className="hub-sec-divider-label">五大研习器具</span>
       </div>
 
       <div className="hub-tool-grid">

@@ -9,7 +9,7 @@ export interface HubModuleMeta {
   accent: string;
   description: string;
   actionText: string;
-  icon: 'coins' | 'cube' | 'scroll' | 'layers';
+  icon: 'coins' | 'cube' | 'scroll' | 'layers' | 'book';
   component: React.LazyExoticComponent<React.ComponentType>;
 }
 
@@ -65,6 +65,18 @@ export const MODULE_REGISTRY: readonly HubModuleMeta[] = [
     actionText: '推演装卦 →',
     icon: 'layers',
     component: lazy(() => import('../modules/model')),
+  },
+  {
+    id: 'cases',
+    label: '卦例研读',
+    shortLabel: '研读',
+    seal: '4例',
+    sealVariant: 'cinnabar',
+    accent: '#7a3e2e',
+    description: '独立于卦例库，收录自断练习与《增删卜易》精读，支持遮断语自断。',
+    actionText: '研读卦例 →',
+    icon: 'book',
+    component: lazy(() => import('../modules/cases')),
   },
 ];
 

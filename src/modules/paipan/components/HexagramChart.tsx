@@ -10,11 +10,12 @@ import { HexagramGlyphSvg } from './YaoGlyph.js';
 interface HexagramChartProps {
   record: DivinationCaseRecord;
   isArchiveView: boolean;
-  onUpdateMeta: (id: string, patch: { notes: string; verification: VerificationStatus }) => Promise<unknown>;
+  onUpdateMeta?: (id: string, patch: { notes: string; verification: VerificationStatus }) => Promise<unknown>;
   onSaveCopy?: () => void;
+  readOnly?: boolean;
 }
 
-export function HexagramChart({ record, isArchiveView, onUpdateMeta, onSaveCopy }: HexagramChartProps) {
+export function HexagramChart({ record, isArchiveView, onUpdateMeta, onSaveCopy, readOnly = false }: HexagramChartProps) {
   const r = record.snapshot;
   const gz = r.ganZhiTime;
   const shi = r.fullYaos.find((y) => y.isShiYao);
@@ -59,6 +60,7 @@ export function HexagramChart({ record, isArchiveView, onUpdateMeta, onSaveCopy 
   };
 
   const handleSaveNote = async () => {
+    if (!onUpdateMeta) return;
     await onUpdateMeta(record.id, { notes: noteDraft, verification: verifyDraft });
     setNoteSavedMsg('断语与应验状态已保存');
   };
@@ -171,40 +173,42 @@ export function HexagramChart({ record, isArchiveView, onUpdateMeta, onSaveCopy 
 
       <AnalysisPanel result={r} />
 
-      <div className="active-case-note-bar">
-        <div className="active-case-note-bar-head">
-          <span>断语备注与应验</span>
-          <div className="verify-pills">
-            {(['pending', 'verified', 'unverified'] as VerificationStatus[]).map((st) => (
-              <button
-                key={st}
-                type="button"
-                className={`verify-pill${verifyDraft === st ? ' active' : ''}`}
-                onClick={() => setVerifyDraft(st)}
-              >
-                {VERIFICATION_LABEL[st]}
-              </button>
-            ))}
+      {!readOnly && (
+        <div className="active-case-note-bar">
+          <div className="active-case-note-bar-head">
+            <span>断语备注与应验</span>
+            <div className="verify-pills">
+              {(['pending', 'verified', 'unverified'] as VerificationStatus[]).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  className={`verify-pill${verifyDraft === st ? ' active' : ''}`}
+                  onClick={() => setVerifyDraft(st)}
+                >
+                  {VERIFICATION_LABEL[st]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <textarea
+            placeholder="记录断语、灵感或后续应验反馈……"
+            value={noteDraft}
+            onChange={(e) => setNoteDraft(e.target.value)}
+          />
+          <div className="actions" style={{ margin: '8px 0 0' }}>
+            <button type="button" className="btn btn-sm" onClick={handleSaveNote}>
+              保存断语与状态
+            </button>
+            {noteSavedMsg && <span className="action-msg">{noteSavedMsg}</span>}
           </div>
         </div>
-        <textarea
-          placeholder="记录断语、灵感或后续应验反馈……"
-          value={noteDraft}
-          onChange={(e) => setNoteDraft(e.target.value)}
-        />
-        <div className="actions" style={{ margin: '8px 0 0' }}>
-          <button type="button" className="btn btn-sm" onClick={handleSaveNote}>
-            保存断语与状态
-          </button>
-          {noteSavedMsg && <span className="action-msg">{noteSavedMsg}</span>}
-        </div>
-      </div>
+      )}
 
       <div className="actions">
         <button id="copy-btn" className="btn" type="button" onClick={handleCopy}>
           复制排盘文本
         </button>
-        {onSaveCopy && (
+        {!readOnly && onSaveCopy && (
           <button id="save-btn" className="btn" type="button" onClick={onSaveCopy}>
             另存为新卦例
           </button>

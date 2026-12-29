@@ -47,6 +47,14 @@ const MobileNavIcon: React.FC<{ id: string }> = ({ id }) => {
       </svg>
     );
   }
+  if (id === 'cases') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M4 6C6.5 5 9.5 5 12 6.8C14.5 5 17.5 5 20 6V18.5C17.5 17.5 14.5 17.5 12 19.2C9.5 17.5 6.5 17.5 4 18.5V6Z" />
+        <line x1="12" y1="6.8" x2="12" y2="19.2" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <rect x="4" y="5.5" width="16" height="2.6" rx="0.6" />
