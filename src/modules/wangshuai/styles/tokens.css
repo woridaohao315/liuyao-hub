@@ -1,0 +1,70 @@
+/* 新中式暗场舞台 Design Tokens —— 乌木绒垫 · 暖金灯影 · 朱砂 · 古铜/铜绿 */
+
+:root {
+  /* 乌木绒垫底色系 */
+  --ebony-base: #120f0c;
+  --ebony-surface: #1b1611;
+  --ebony-panel: #221c15;
+  --ebony-elevated: #2b231a;
+  --ebony-line: rgba(197, 154, 91, 0.24);
+  --ebony-line-strong: rgba(197, 154, 91, 0.48);
+
+  /* 象牙宣纸字色 */
+  --ivory-primary: #f2e7d3;
+  --ivory-secondary: #cbbba1;
+  --ivory-muted: #9a8b74;
+  --ivory-faint: #6f6250;
+
+  /* 朱砂（印章、空亡警示、月破、冲撞） */
+  --cinnabar: #c24333;
+  --cinnabar-bright: #e05d49;
+  --cinnabar-deep: #8d291d;
+  --cinnabar-wash: rgba(194, 67, 51, 0.16);
+
+  /* 古铜与铜绿（生机、当令、假空光核、合救） */
+  --verdigris: #4f8c78;
+  --verdigris-bright: #6fb29c;
+  --verdigris-deep: #2b594a;
+  --verdigris-wash: rgba(79, 140, 120, 0.18);
+
+  --bronze: #c59a5b;
+  --bronze-bright: #e2bf83;
+  --bronze-deep: #836031;
+  --bronze-wash: rgba(197, 154, 91, 0.14);
+
+  /* 字体栈 —— 零外部字体依赖 */
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", "FangSong", Georgia, serif;
+  --font-kai: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", var(--font-serif);
+
+  /* 圆角与阴影 */
+  --radius-seal: 3px;
+  --radius-slip: 2px;
+  --shadow-stage: 0 18px 46px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(197, 154, 91, 0.22);
+
+  /* 动效曲线 */
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-med: 380ms;
+
+  --container-max: 1080px;
+}
+
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

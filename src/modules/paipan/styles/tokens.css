@@ -1,0 +1,46 @@
+:root {
+  /* 宣纸与松烟墨 */
+  --paper: #f3ede1;
+  --paper-light: #faf6ee;
+  --paper-deep: #e8dfd0;
+  --ink: #221d18;
+  --ink-2: #4b4238;
+  --ink-3: #786d5f;
+
+  /* 朱砂 · 古铜 · 铜绿 */
+  --cinnabar: #a63226;
+  --cinnabar-deep: #85251b;
+  --cinnabar-soft: rgba(166, 50, 38, 0.085);
+  --cinnabar-line: rgba(166, 50, 38, 0.34);
+  --bronze: #8c6a38;
+  --bronze-soft: rgba(140, 106, 56, 0.12);
+  --patina: #3f6658;
+  --patina-soft: rgba(63, 102, 88, 0.1);
+
+  /* 乌木绒垫卦盘 */
+  --tray-frame-1: #3b2d22;
+  --tray-frame-2: #241b14;
+  --tray-felt-2: #1c1915;
+  --tray-brass: rgba(209, 173, 105, 0.42);
+
+  /* 细线与层级 */
+  --rule: rgba(58, 45, 33, 0.14);
+  --rule-strong: rgba(58, 45, 33, 0.28);
+
+  /* 字体栈（系统宋体优先，零外部字体） */
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "FangSong", "SimSun", Georgia, serif;
+  --font-kai: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+  --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* 间距与圆角 */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-tray: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --container-max: 1248px;
+}

@@ -1,7 +1,45 @@
-# 六爻学习工作台
+# 六爻学习工作台（工程化模块化单页应用）
 
-边学边用的六爻整合工具：学习路线（十课）、排盘实战、旺衰图鉴 3D、题库闯关、装卦模型。
+基于 **Vite + React 19 + TypeScript + Three.js** 的工程化学习工作台。四个核心模块均以源码级组件集成，通过统一模块注册表与 `React.lazy` 实现按模块分 chunk 懒加载，后续新增模块或迭代现有模块互不耦合。
 
-单文件离线版，打开 index.html 即可使用；在线版见 GitHub Pages。卦例记录保存在浏览器本地（IndexedDB），不上传。
+## 目录架构
+```text
+liuyao-hub/
+├── package.json / tsconfig.json / vite.config.ts
+├── index.html                        # SPA 入口（仅挂载 #root）
+├── .github/workflows/deploy.yml      # GitHub Actions 自动测试、构建与部署 Pages
+├── PRD/                              # 需求与设计文档
+├── src/
+│   ├── main.tsx                      # 应用入口
+│   ├── shared/                       # 全局宣纸墨朱砂铜绿 tokens、方印组件、ErrorBoundary
+│   ├── app/                          # 外壳：导航、Hash 路由、学习路线首页、模块注册表 registry.ts
+│   └── modules/
+│       ├── paipan/                   # 排盘实战（迁自 liuyao-paipan-ui/src）
+│       ├── wangshuai/                # 旺衰图鉴 3D（迁自 liuyao-wangshuai-visual/src）
+│       ├── quiz/                     # 题库 60 题（自 liuyao-quiz 拆解为 data/logic/css/index）
+│       └── model/                    # 装卦模型（自 liuyao-model 拆解为 data/logic/css/index）
+└── tests/                            # 四模块自动化测试（Vitest 一键运行）
+```
 
-排盘计算模块提取自 hhszzzz/taibu 的 taibu-core（MIT License）。
+## 模块来源（源项目只读迁入，未修改原项目）
+- **排盘实战**：`F:\hk\liuyao-paipan-ui\src` 与 `tests/`（保持 IndexedDB 库名 `liuyao-case-library-db` 不变）
+- **旺衰图鉴 3D**：`F:\hk\liuyao-wangshuai-visual\src` 与 `liuyao.test.ts`（默认甲戌旬空申酉、切离自动卸载释放 WebGL）
+- **题库闯关**：`F:\hk\liuyao-quiz\index.html`（拆解为独立 `data.ts`、`logic.ts`、`quiz.css`、`index.tsx`）
+- **装卦模型**：`F:\hk\liuyao-model\index.html`（拆解为独立 `data.ts`、`logic.ts`、`model.css`、`index.tsx`）
+
+## 如何新增模块
+1. 新建 `src/modules/<id>/index.tsx` 并默认导出 React 组件（样式建议包裹在 `.mod-<id>` 作用域下）。
+2. 在 [src/app/registry.ts](./src/app/registry.ts) 的 `MODULE_REGISTRY` 数组中新增一条记录。
+导航栏、移动端底部 Tab、Hash 路由、首页入口与独立分 chunk 懒加载将自动生效。
+
+## 本地运行、测试与构建
+```bash
+npm install      # 安装统一依赖
+npm run dev      # 启动开发服务器
+npm test         # 运行全部四模块 Vitest 自动化测试
+npm run build    # TypeScript 检查 + Vite 分 chunk 构建（产出 dist/）
+npm run preview  # 本地预览 /liuyao-hub/ 子路径构建产物
+```
+
+## 部署（GitHub Pages）
+`vite.config.ts` 已配置 `base: '/liuyao-hub/'`。仓库推至 GitHub 并将 **Settings → Pages → Source** 设为 **GitHub Actions** 后，每次推送 `main` 分支，[.github/workflows/deploy.yml](./.github/workflows/deploy.yml) 将自动执行 `npm ci` → `npm test` → `npm run build` → 部署至 GitHub Pages。

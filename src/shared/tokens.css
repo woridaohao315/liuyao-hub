@@ -1,0 +1,22 @@
+/* 工作台外壳统一设计 Tokens —— 宣纸 · 松烟墨 · 朱砂 · 古铜/铜绿 */
+:root {
+  --hub-paper: #f4ede0;
+  --hub-paper-warm: #ece2cf;
+  --hub-paper-light: #faf5eb;
+  --hub-ink: #1f1b16;
+  --hub-ink-2: #4a4237;
+  --hub-ink-muted: #766c5f;
+  --hub-ink-faint: #a19788;
+  --hub-hairline: #cabda6;
+  --hub-border: #b4a38a;
+  --hub-cinnabar: #a9372b;
+  --hub-cinnabar-deep: #7f251c;
+  --hub-verdigris: #386b5c;
+  --hub-verdigris-deep: #244a3f;
+  --hub-bronze: #8b6a3b;
+  --hub-slate: #2e4c5e;
+  --hub-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", "FangSong", Georgia, serif;
+  --hub-kai: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", var(--hub-serif);
+  --hub-topbar-h: 54px;
+  --hub-bottombar-h: 58px;
+}
