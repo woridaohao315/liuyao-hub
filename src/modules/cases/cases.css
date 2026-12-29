@@ -368,12 +368,53 @@
   margin-bottom: 0.25rem;
 }
 
+.mod-cases .vp-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed #d5cab6;
+}
+
+.mod-cases .vp-meta-pill {
+  font-size: 0.78rem;
+  padding: 0.2rem 0.52rem;
+  border: 1px solid #cabda6;
+  border-radius: 2px;
+  background: #f2eadb;
+  color: #4a4237;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.mod-cases .vp-original {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid #8b6a3b;
+  background: #f2eadb;
+  font-size: 0.96rem;
+  color: #2b2319;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.mod-cases .vp-outcome {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #244a3f;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
 .mod-cases .vp-verdict {
   margin: 0;
   font-size: 1.06rem;
   font-weight: 700;
   color: #7f251c;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .mod-cases .vp-text {
@@ -381,6 +422,21 @@
   font-size: 0.92rem;
   color: #332c24;
   line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.mod-cases .sc-meta-line,
+.mod-cases .sc-q,
+.mod-cases .sc-hex-row {
+  overflow-wrap: anywhere;
+}
+
+.mod-cases .cases-shell,
+.mod-cases .study-card,
+.mod-cases .detail-chart-wrap,
+.mod-cases .verdict-panel {
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 @media (max-width: 720px) {
@@ -396,5 +452,12 @@
   }
   .mod-cases .blind-toggle {
     justify-content: center;
+  }
+  .mod-cases .sc-head {
+    flex-wrap: wrap;
+  }
+  .mod-cases .f-search {
+    min-width: 0;
+    width: 100%;
   }
 }

@@ -18,7 +18,7 @@ liuyao-hub/
 │       ├── wangshuai/                # 旺衰图鉴 3D（迁自 liuyao-wangshuai-visual/src）
 │       ├── quiz/                     # 题库 60 题（自 liuyao-quiz 拆解为 data/logic/css/index）
 │       ├── model/                    # 装卦模型（自 liuyao-model 拆解为 data/logic/css/index）
-│       ├── cases/                    # 卦例研读
+│       ├── cases/                    # 卦例研读（自断 4 例 + 《增删卜易》12 例）
 │       └── jiexi/                    # 完整解析（七块：三处/力量账/神煞/飞伏/卦爻辞/焦氏易林/30日应期）
 └── tests/                            # 各模块自动化测试（Vitest 一键运行）
 ```

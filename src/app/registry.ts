@@ -70,7 +70,7 @@ export const MODULE_REGISTRY: readonly HubModuleMeta[] = [
     id: 'cases',
     label: '卦例研读',
     shortLabel: '研读',
-    seal: '4例',
+    seal: '16例',
     sealVariant: 'cinnabar',
     accent: '#7a3e2e',
     description: '独立于卦例库，收录自断练习与《增删卜易》精读，支持遮断语自断。',

@@ -81,13 +81,14 @@ export const CasesModule: React.FC = () => {
             <header className="cases-header">
               <div>
                 <h1 className="cases-title">卦例研读</h1>
-                <p className="cases-sub">独立于排盘卦例库，收录自断练习与后续《增删卜易》精读案例；支持遮断语自断。</p>
+                <p className="cases-sub">独立于排盘卦例库，收录自断练习与《增删卜易》经典卦例；支持遮断语自断。</p>
               </div>
               <div className="cases-stat-pills">
                 <span className="cs-pill">共 {stats.total} 例</span>
                 <span className="cs-pill">自断练习 {stats.bySource['自断练习']}</span>
                 <span className="cs-pill">增删卜易 {stats.bySource['增删卜易']}</span>
                 <span className="cs-pill">待验 {stats.byStatus['待验']}</span>
+                <span className="cs-pill">研读 {stats.byStatus['研读']}</span>
               </div>
             </header>
 
@@ -137,7 +138,7 @@ export const CasesModule: React.FC = () => {
             </div>
 
             {filtered.length === 0 ? (
-              <div className="cases-empty">当前筛选条件下暂无卦例（《增删卜易》案例将于后续追加）。</div>
+              <div className="cases-empty">当前筛选条件下暂无匹配卦例。</div>
             ) : (
               <div className="cases-grid">
                 {filtered.map((item) => {
@@ -175,7 +176,9 @@ export const CasesModule: React.FC = () => {
                       </div>
 
                       <div className="sc-meta-line">
-                        起卦：{item.castDate.replace('T', ' ')}
+                        {item.source === '增删卜易' && item.timeNote
+                          ? item.timeNote
+                          : `起卦：${item.castDate.replace('T', ' ')}`}
                         {sum?.kongSummary ? ` · ${sum.kongSummary}` : ''}
                       </div>
 
@@ -235,6 +238,11 @@ export const CasesModule: React.FC = () => {
                 <h1 className="cases-title" style={{ fontSize: '1.35rem', letterSpacing: '0.06em' }}>
                   {activeItem.question}
                 </h1>
+                {activeItem.timeNote && (
+                  <p className="cases-sub" style={{ marginTop: '0.28rem' }}>
+                    {activeItem.timeNote}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -249,7 +257,7 @@ export const CasesModule: React.FC = () => {
               </div>
             </div>
 
-            {/* 断语 / 点评 / 验证标准（支持遮断语自断） */}
+            {/* 断语 / 原文 / 应验 / 点评 / 验证标准（支持遮断语自断） */}
             <section
               className={`verdict-panel${blindMode ? ' is-blind' : ''}`}
               aria-label="断语与研读点评"
@@ -257,15 +265,37 @@ export const CasesModule: React.FC = () => {
             >
               {blindMode ? (
                 <>
-                  <p className="blind-msg">断语与点评已遮蔽——请先结合上方六神、六亲、世应、动变与旬空独立断卦。</p>
+                  <p className="blind-msg">断语、出处、原文与应验已遮蔽——请先结合上方六神、六亲、世应、动变与旬空独立断卦。</p>
                   <button type="button" className="reveal-btn" onClick={() => setBlindMode(false)}>
                     揭晓断语
                   </button>
                 </>
               ) : (
                 <>
+                  {(activeItem.chapter || activeItem.category) && (
+                    <div className="vp-meta-row">
+                      {activeItem.category && (
+                        <span className="vp-meta-pill">占类：{activeItem.category}</span>
+                      )}
+                      {activeItem.chapter && (
+                        <span className="vp-meta-pill">出处：{activeItem.chapter}</span>
+                      )}
+                    </div>
+                  )}
+                  {activeItem.originalText && (
+                    <div className="vp-block">
+                      <span className="vp-label">野鹤断语原文</span>
+                      <blockquote className="vp-original">{activeItem.originalText}</blockquote>
+                    </div>
+                  )}
+                  {activeItem.outcome && (
+                    <div className="vp-block">
+                      <span className="vp-label">原文应验结果</span>
+                      <p className="vp-outcome">{activeItem.outcome}</p>
+                    </div>
+                  )}
                   <div className="vp-block">
-                    <span className="vp-label">核心断语</span>
+                    <span className="vp-label">{activeItem.source === '增删卜易' ? '断语要点（今人概括）' : '核心断语'}</span>
                     <p className="vp-verdict">{activeItem.verdict}</p>
                   </div>
                   <div className="vp-block">
@@ -273,7 +303,7 @@ export const CasesModule: React.FC = () => {
                     <p className="vp-text">{activeItem.commentary}</p>
                   </div>
                   <div className="vp-block">
-                    <span className="vp-label">验证标准</span>
+                    <span className="vp-label">{activeItem.source === '增删卜易' ? '自断对照标准' : '验证标准'}</span>
                     <p className="vp-text">{activeItem.criteria}</p>
                   </div>
                   <div className="sc-tags">
