@@ -89,7 +89,7 @@ export function App() {
         const useQuestion = opts?.question ?? question;
         const useYongShen = opts?.yongShen ?? yongShen;
         let useDate = opts?.castDate ?? castDate;
-        if (!opts?.castDate && useMethod === 'time' && timeMode === 'ganzhi') {
+        if (!opts?.castDate && timeMode === 'ganzhi') {
           if (!ganzhiResolve.ok) {
             throw new Error(ganzhiResolve.reason);
           }

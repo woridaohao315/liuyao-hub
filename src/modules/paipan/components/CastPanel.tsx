@@ -62,7 +62,7 @@ export function CastPanel(props: CastPanelProps) {
   const otherHours = SIXTY_JIAZI.filter((gz) => !validHours.includes(gz));
 
   const castDisabled =
-    props.casting || (props.method === 'time' && props.timeMode === 'ganzhi' && !props.ganzhiResolve.ok);
+    props.casting || (props.timeMode === 'ganzhi' && !props.ganzhiResolve.ok);
 
   return (
     <section className="stage-col">
@@ -172,29 +172,27 @@ export function CastPanel(props: CastPanelProps) {
             <div>
               <div className="cast-time-head">
                 <label htmlFor="cast-date">起卦时间</label>
-                {props.method === 'time' && (
-                  <div className="time-mode-switch" role="group" aria-label="起卦时间输入模式">
-                    <button
-                      type="button"
-                      className={`tm-btn${props.timeMode === 'solar' ? ' active' : ''}`}
-                      aria-pressed={props.timeMode === 'solar'}
-                      onClick={() => props.onChangeTimeMode('solar')}
-                    >
-                      公历时间
-                    </button>
-                    <button
-                      type="button"
-                      className={`tm-btn${props.timeMode === 'ganzhi' ? ' active' : ''}`}
-                      aria-pressed={props.timeMode === 'ganzhi'}
-                      onClick={() => props.onChangeTimeMode('ganzhi')}
-                    >
-                      干支时间
-                    </button>
-                  </div>
-                )}
+                <div className="time-mode-switch" role="group" aria-label="起卦时间输入模式">
+                  <button
+                    type="button"
+                    className={`tm-btn${props.timeMode === 'solar' ? ' active' : ''}`}
+                    aria-pressed={props.timeMode === 'solar'}
+                    onClick={() => props.onChangeTimeMode('solar')}
+                  >
+                    公历时间
+                  </button>
+                  <button
+                    type="button"
+                    className={`tm-btn${props.timeMode === 'ganzhi' ? ' active' : ''}`}
+                    aria-pressed={props.timeMode === 'ganzhi'}
+                    onClick={() => props.onChangeTimeMode('ganzhi')}
+                  >
+                    干支时间
+                  </button>
+                </div>
               </div>
 
-              {(props.method !== 'time' || props.timeMode === 'solar') && (
+              {props.timeMode === 'solar' && (
                 <input
                   type="datetime-local"
                   id="cast-date"
@@ -205,8 +203,8 @@ export function CastPanel(props: CastPanelProps) {
             </div>
           </div>
 
-          {/* 干支时间四柱选择器 */}
-          {props.method === 'time' && props.timeMode === 'ganzhi' && (
+          {/* 干支时间四柱选择器（摇卦 / 手动选爻 / 时间起卦 共用） */}
+          {props.timeMode === 'ganzhi' && (
             <div className="ganzhi-picker" role="group" aria-label="四柱干支选择">
               <div className="ganzhi-grid">
                 <div className="gz-field">
@@ -302,8 +300,8 @@ export function CastPanel(props: CastPanelProps) {
             </div>
           )}
 
-          {/* 公历模式 / 摇卦 / 手动选爻 实时四柱干支信息行 */}
-          {(props.method !== 'time' || props.timeMode === 'solar') && solarPillars && (
+          {/* 公历模式实时四柱干支信息行 */}
+          {props.timeMode === 'solar' && solarPillars && (
             <div className="ganzhi-info-row" aria-live="polite">
               <span className="gz-row-label">四柱</span>
               <span className="gz-row-pillars">
