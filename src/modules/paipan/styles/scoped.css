@@ -1871,3 +1871,144 @@
 
 }
 
+
+/* === 四期：起卦时间公历 / 干支双模式与四柱干支信息行 === */
+.mod-paipan .cast-time-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mod-paipan .cast-time-head label {
+  margin-bottom: 0;
+}
+.mod-paipan .time-mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--border-strong, #b8a88e);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #faf5eb;
+}
+.mod-paipan .tm-btn {
+  padding: 2px 7px;
+  font-size: 11.5px;
+  font-family: inherit;
+  color: #5c5042;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.mod-paipan .tm-btn + .tm-btn {
+  border-left: 1px solid var(--border-strong, #b8a88e);
+}
+.mod-paipan .tm-btn.active {
+  background: #a9372b;
+  color: #faf5eb;
+  font-weight: 700;
+}
+.mod-paipan .ganzhi-info-row {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid #d2c5ae;
+  border-left: 3px solid #8b6a3b;
+  background: #faf5eb;
+  border-radius: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.mod-paipan .gz-row-label {
+  font-weight: 700;
+  color: #6b4e27;
+  letter-spacing: 0.08em;
+}
+.mod-paipan .gz-row-pillars {
+  color: #1f1b16;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.mod-paipan .gz-row-kong,
+.mod-paipan .gz-kong {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgba(169, 55, 43, 0.1);
+  border: 1px solid rgba(169, 55, 43, 0.38);
+  color: #9e2f24;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mod-paipan .ganzhi-picker {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #cabda6;
+  border-radius: 4px;
+  background: #faf5eb;
+}
+.mod-paipan .ganzhi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.mod-paipan .gz-field label {
+  display: block;
+  font-size: 11.5px;
+  color: #665a4b;
+  margin-bottom: 3px;
+}
+.mod-paipan .gz-field select {
+  width: 100%;
+  padding: 5px 4px;
+  font-size: 13px;
+  font-family: inherit;
+  border: 1px solid #bfb096;
+  border-radius: 3px;
+  background: #fffdf9;
+  color: #1f1b16;
+}
+.mod-paipan .gz-resolve-ok {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed #d3c6b0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #1f1b16;
+}
+.mod-paipan .gz-badge {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgba(56, 107, 92, 0.12);
+  border: 1px solid #386b5c;
+  color: #244a3f;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mod-paipan .gz-resolve-err {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 3px;
+  background: #fbecea;
+  border: 1px solid #e2b4ad;
+  color: #8f261b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 520px) {
+  .mod-paipan .ganzhi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.mod-paipan .btn-cast:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}

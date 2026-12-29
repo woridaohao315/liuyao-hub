@@ -1,12 +1,17 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { CastMethod, DivinationCaseRecord } from './types/case.js';
 import { createCaseId } from './data/caseRepo.js';
 import { useLocalPrefs } from './hooks/useLocalPrefs.js';
 import { useShakeRitual } from './hooks/useShakeRitual.js';
 import { useCaseLibrary } from './hooks/useCaseLibrary.js';
 import { formatNowDatetimeLocal, runLiuyaoCalculation } from './utils/liuyaoService.js';
+import {
+  getFourPillarsInfoFromDatetimeLocal,
+  resolveDateFromFourPillars,
+  type FourPillarsStrings,
+} from './utils/ganzhiTime.js';
 import { Masthead } from './components/Masthead.js';
-import { CastPanel } from './components/CastPanel.js';
+import { CastPanel, type TimeInputMode } from './components/CastPanel.js';
 import { HexagramChart } from './components/HexagramChart.js';
 import { EmptyPlate } from './components/EmptyPlate.js';
 import { CaseLibrary } from './components/CaseLibrary.js';
@@ -22,7 +27,39 @@ export function App() {
   const [question, setQuestion] = useState('');
   const [yongShen, setYongShen] = useState('');
   const [castDate, setCastDate] = useState<string>(() => formatNowDatetimeLocal());
+  const [timeMode, setTimeMode] = useState<TimeInputMode>('solar');
+  const [ganzhiInput, setGanzhiInput] = useState<FourPillarsStrings>(() => {
+    const info = getFourPillarsInfoFromDatetimeLocal(formatNowDatetimeLocal());
+    if (info) return { year: info.year, month: info.month, day: info.day, hour: info.hour };
+    return { year: '丙午', month: '庚子', day: '丁丑', hour: '甲午' };
+  });
   const [casting, setCasting] = useState(false);
+
+  const ganzhiResolve = useMemo(
+    () => resolveDateFromFourPillars(ganzhiInput),
+    [ganzhiInput],
+  );
+
+  const handleChangeTimeMode = useCallback(
+    (nextMode: TimeInputMode) => {
+      setError('');
+      setTimeMode(nextMode);
+      if (nextMode === 'ganzhi') {
+        const info = getFourPillarsInfoFromDatetimeLocal(castDate);
+        if (info) {
+          setGanzhiInput({ year: info.year, month: info.month, day: info.day, hour: info.hour });
+        }
+      } else if (ganzhiResolve.ok) {
+        setCastDate(ganzhiResolve.castDate);
+      }
+    },
+    [castDate, ganzhiResolve],
+  );
+
+  const handleChangeGanzhiInput = useCallback((patch: Partial<FourPillarsStrings>) => {
+    setError('');
+    setGanzhiInput((prev) => ({ ...prev, ...patch }));
+  }, []);
   const [error, setError] = useState('');
   const [activeRecord, setActiveRecord] = useState<DivinationCaseRecord | null>(null);
   const [isArchiveView, setIsArchiveView] = useState(false);
@@ -51,7 +88,13 @@ export function App() {
         const useMethod = opts?.method ?? method;
         const useQuestion = opts?.question ?? question;
         const useYongShen = opts?.yongShen ?? yongShen;
-        const useDate = opts?.castDate ?? castDate;
+        let useDate = opts?.castDate ?? castDate;
+        if (!opts?.castDate && useMethod === 'time' && timeMode === 'ganzhi') {
+          if (!ganzhiResolve.ok) {
+            throw new Error(ganzhiResolve.reason);
+          }
+          useDate = ganzhiResolve.castDate;
+        }
         const useValues =
           useMethod === 'shake'
             ? [...ritual.shaken]
@@ -97,7 +140,7 @@ export function App() {
         setCasting(false);
       }
     },
-    [castDate, lib, manualValues, method, question, ritual.shaken, scrollToResult, skinId, yongShen],
+    [castDate, ganzhiResolve, lib, manualValues, method, question, ritual.shaken, scrollToResult, skinId, timeMode, yongShen],
   );
 
   const handleLoadDemo = useCallback(() => {
@@ -107,6 +150,7 @@ export function App() {
     setQuestion('学六爻能不能坚持');
     setYongShen('父母');
     setCastDate('2026-12-28T12:00');
+    setTimeMode('solar');
     void executeCast({
       method: 'manual',
       manualValues: demoVals,
@@ -191,6 +235,11 @@ export function App() {
           onChangeYongShen={setYongShen}
           castDate={castDate}
           onChangeCastDate={setCastDate}
+          timeMode={timeMode}
+          onChangeTimeMode={handleChangeTimeMode}
+          ganzhiInput={ganzhiInput}
+          onChangeGanzhiInput={handleChangeGanzhiInput}
+          ganzhiResolve={ganzhiResolve}
           onCast={() => void executeCast()}
           error={error}
           casting={casting}
