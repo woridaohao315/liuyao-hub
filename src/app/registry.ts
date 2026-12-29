@@ -78,6 +78,18 @@ export const MODULE_REGISTRY: readonly HubModuleMeta[] = [
     icon: 'book',
     component: lazy(() => import('../modules/cases')),
   },
+  {
+    id: 'jiexi',
+    label: '完整解析',
+    shortLabel: '解析',
+    seal: '七块',
+    sealVariant: 'cinnabar',
+    accent: '#913026',
+    description: '先看三处、力量账、神煞、飞伏、卦爻辞、焦氏易林与 30 日应期日历。',
+    actionText: '展开解析 →',
+    icon: 'scroll',
+    component: lazy(() => import('../modules/jiexi')),
+  },
 ];
 
 export const MODULE_MAP: Record<string, HubModuleMeta> = Object.fromEntries(

@@ -1,0 +1,951 @@
+/* 完整解析模块样式（作用域严格隔离到 .mod-jiexi，沿用宣纸墨朱砂铜绿制式） */
+.mod-jiexi {
+  min-height: 100%;
+  background: var(--hub-paper, #f4ede0);
+  background-image:
+    radial-gradient(ellipse at 16% 8%, rgba(255, 250, 240, 0.78), transparent 54%),
+    radial-gradient(ellipse at 86% 90%, rgba(212, 195, 165, 0.32), transparent 55%);
+  color: var(--hub-ink, #1f1b16);
+  font-family: var(--hub-serif, "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif);
+  overflow-x: hidden;
+}
+
+.mod-jiexi *,
+.mod-jiexi *::before,
+.mod-jiexi *::after {
+  box-sizing: border-box;
+}
+
+.mod-jiexi .jx-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 1.3rem 1.15rem 2.8rem;
+}
+
+/* 顶部题头 */
+.mod-jiexi .jx-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1.5px solid var(--hub-ink, #1f1b16);
+  margin-bottom: 1rem;
+}
+
+.mod-jiexi .jx-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mod-jiexi .jx-title {
+  margin: 0;
+  font-size: clamp(1.36rem, 3.4vw, 1.84rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.mod-jiexi .jx-sub {
+  margin: 0.32rem 0 0;
+  font-size: 0.86rem;
+  color: var(--hub-ink-muted, #766c5f);
+  line-height: 1.5;
+}
+
+.mod-jiexi .jx-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mod-jiexi .jx-badge {
+  font-size: 0.76rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  border-radius: 2px;
+  background: var(--hub-paper-light, #faf5eb);
+  color: var(--hub-ink-2, #4a4237);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* 输入控制台 */
+.mod-jiexi .jx-controls {
+  border: 1px solid var(--hub-hairline, #cabda6);
+  background: rgba(250, 245, 235, 0.78);
+  padding: 0.88rem 0.95rem;
+  margin-bottom: 0.95rem;
+}
+
+.mod-jiexi .jx-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.72rem;
+}
+
+.mod-jiexi .jx-mode-tabs {
+  display: inline-flex;
+  border: 1px solid var(--hub-border, #b4a38a);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #fffdf9;
+}
+
+.mod-jiexi .jx-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 0.32rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--hub-ink-2, #4a4237);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+}
+
+.mod-jiexi .jx-mode-btn.active {
+  background: var(--hub-ink, #1f1b16);
+  color: var(--hub-paper-light, #faf5eb);
+  font-weight: 700;
+}
+
+.mod-jiexi .jx-sample-btn {
+  border: 1px solid var(--hub-cinnabar, #a9372b);
+  background: transparent;
+  color: var(--hub-cinnabar, #a9372b);
+  padding: 0.3rem 0.68rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  border-radius: 2px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.mod-jiexi .jx-sample-btn:hover {
+  background: rgba(169, 55, 43, 0.08);
+}
+
+.mod-jiexi .jx-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.mod-jiexi .jx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  min-width: 0;
+}
+
+.mod-jiexi .jx-field-wide {
+  grid-column: span 2;
+}
+
+.mod-jiexi .jx-field label {
+  font-size: 0.75rem;
+  color: var(--hub-ink-muted, #766c5f);
+  letter-spacing: 0.06em;
+}
+
+.mod-jiexi .jx-select,
+.mod-jiexi .jx-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.38rem 0.52rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  border-radius: 2px;
+  background: #fffdf9;
+  color: var(--hub-ink, #1f1b16);
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.mod-jiexi .jx-moving-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.65rem;
+  padding-top: 0.62rem;
+  border-top: 1px dashed var(--hub-hairline, #cabda6);
+}
+
+.mod-jiexi .jx-moving-label {
+  font-size: 0.76rem;
+  color: var(--hub-ink-muted, #766c5f);
+  margin-right: 0.2rem;
+}
+
+.mod-jiexi .jx-yao-toggle {
+  padding: 0.24rem 0.52rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  border-radius: 2px;
+  background: #fffdf9;
+  color: var(--hub-ink-2, #4a4237);
+  cursor: pointer;
+}
+
+.mod-jiexi .jx-yao-toggle.moving {
+  border-color: var(--hub-cinnabar, #a9372b);
+  background: rgba(169, 55, 43, 0.1);
+  color: var(--hub-cinnabar-deep, #7f251c);
+  font-weight: 700;
+}
+
+/* 当前排盘摘要条 */
+.mod-jiexi .jx-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.72rem 0.9rem;
+  background: #fffdf9;
+  border: 1px solid var(--hub-border, #b4a38a);
+  border-left: 3px solid var(--hub-cinnabar, #a9372b);
+  margin-bottom: 0.88rem;
+}
+
+.mod-jiexi .jx-sum-cell {
+  min-width: 0;
+}
+
+.mod-jiexi .jx-sum-k {
+  font-size: 0.7rem;
+  color: var(--hub-ink-muted, #766c5f);
+  letter-spacing: 0.08em;
+}
+
+.mod-jiexi .jx-sum-v {
+  margin-top: 0.14rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--hub-ink, #1f1b16);
+  word-break: break-word;
+}
+
+.mod-jiexi .jx-sum-v.accent {
+  color: var(--hub-cinnabar, #a9372b);
+}
+
+/* 章节快跳 */
+.mod-jiexi .jx-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin-bottom: 1.05rem;
+}
+
+.mod-jiexi .jx-jump-btn {
+  padding: 0.24rem 0.56rem;
+  font-family: inherit;
+  font-size: 0.76rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  border-radius: 2px;
+  background: rgba(250, 245, 235, 0.78);
+  color: var(--hub-ink-2, #4a4237);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mod-jiexi .jx-jump-btn:hover {
+  border-color: var(--hub-cinnabar, #a9372b);
+  color: var(--hub-cinnabar, #a9372b);
+}
+
+/* 七大章节通用卡片 */
+.mod-jiexi .jx-section {
+  background: rgba(255, 253, 249, 0.86);
+  border: 1px solid var(--hub-hairline, #cabda6);
+  padding: 1rem 1.05rem;
+  margin-bottom: 0.95rem;
+}
+
+.mod-jiexi .jx-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-bottom: 0.56rem;
+  border-bottom: 1px solid var(--hub-hairline, #cabda6);
+  margin-bottom: 0.78rem;
+}
+
+.mod-jiexi .jx-sec-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.mod-jiexi .jx-sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--hub-cinnabar, #a9372b);
+  color: var(--hub-cinnabar, #a9372b);
+  font-size: 0.74rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.mod-jiexi .jx-sec-meta {
+  font-size: 0.75rem;
+  color: var(--hub-ink-muted, #766c5f);
+}
+
+/* 1. 先看三处 */
+.mod-jiexi .jx-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.72rem;
+}
+
+.mod-jiexi .jx-point-card {
+  padding: 0.78rem 0.82rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  background: var(--hub-paper-light, #faf5eb);
+  min-width: 0;
+}
+
+.mod-jiexi .jx-point-card.tone-good {
+  border-top: 2.5px solid var(--hub-verdigris, #386b5c);
+}
+
+.mod-jiexi .jx-point-card.tone-warn {
+  border-top: 2.5px solid var(--hub-cinnabar, #a9372b);
+}
+
+.mod-jiexi .jx-point-card.tone-neutral {
+  border-top: 2.5px solid var(--hub-bronze, #8b6a3b);
+}
+
+.mod-jiexi .jx-point-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--hub-ink-muted, #766c5f);
+  margin-bottom: 0.34rem;
+}
+
+.mod-jiexi .jx-point-conclusion {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.56;
+  color: var(--hub-ink, #1f1b16);
+}
+
+.mod-jiexi .jx-point-basis {
+  margin: 0.38rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.52;
+  color: var(--hub-ink-2, #4a4237);
+}
+
+/* 2. 力量账 */
+.mod-jiexi .jx-score-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--hub-paper-light, #faf5eb);
+  border: 1px solid var(--hub-hairline, #cabda6);
+  margin-bottom: 0.78rem;
+}
+
+.mod-jiexi .jx-score-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.mod-jiexi .jx-score-num {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 54px;
+  text-align: center;
+}
+
+.mod-jiexi .jx-score-num.pos {
+  color: var(--hub-verdigris-deep, #244a3f);
+}
+
+.mod-jiexi .jx-score-num.neg {
+  color: var(--hub-cinnabar, #a9372b);
+}
+
+.mod-jiexi .jx-score-num.zero {
+  color: var(--hub-bronze, #8b6a3b);
+}
+
+.mod-jiexi .jx-grade-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mod-jiexi .jx-grade-desc {
+  margin: 0.22rem 0 0;
+  font-size: 0.8rem;
+  color: var(--hub-ink-2, #4a4237);
+  line-height: 1.48;
+}
+
+.mod-jiexi .jx-meter-wrap {
+  flex: 1 1 200px;
+  max-width: 280px;
+}
+
+.mod-jiexi .jx-meter-track {
+  position: relative;
+  height: 10px;
+  background: linear-gradient(90deg, rgba(169, 55, 43, 0.22), rgba(202, 189, 166, 0.45) 50%, rgba(56, 107, 92, 0.25));
+  border: 1px solid var(--hub-border, #b4a38a);
+  border-radius: 2px;
+}
+
+.mod-jiexi .jx-meter-center {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--hub-ink-muted, #766c5f);
+}
+
+.mod-jiexi .jx-meter-pin {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--hub-ink, #1f1b16);
+  border: 2px solid #fffdf9;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mod-jiexi .jx-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--hub-ink-muted, #766c5f);
+  margin-top: 0.2rem;
+}
+
+.mod-jiexi .jx-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mod-jiexi .jx-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.mod-jiexi .jx-ledger-table th,
+.mod-jiexi .jx-ledger-table td {
+  padding: 0.46rem 0.48rem;
+  border-bottom: 1px dashed var(--hub-hairline, #cabda6);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mod-jiexi .jx-ledger-table th {
+  font-size: 0.74rem;
+  color: var(--hub-ink-muted, #766c5f);
+  border-bottom: 1px solid var(--hub-border, #b4a38a);
+  white-space: nowrap;
+}
+
+.mod-jiexi .jx-delta {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mod-jiexi .jx-delta.pos {
+  color: var(--hub-verdigris-deep, #244a3f);
+}
+
+.mod-jiexi .jx-delta.neg {
+  color: var(--hub-cinnabar, #a9372b);
+}
+
+.mod-jiexi .jx-delta.zero {
+  color: var(--hub-ink-muted, #766c5f);
+}
+
+.mod-jiexi .jx-details {
+  margin-top: 0.7rem;
+  border-top: 1px solid var(--hub-hairline, #cabda6);
+  padding-top: 0.55rem;
+}
+
+.mod-jiexi .jx-details summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--hub-bronze, #8b6a3b);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* 3. 神煞 */
+.mod-jiexi .jx-shensha-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.62rem;
+}
+
+.mod-jiexi .jx-ss-card {
+  padding: 0.68rem 0.75rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  background: var(--hub-paper-light, #faf5eb);
+  min-width: 0;
+}
+
+.mod-jiexi .jx-ss-card.in-gua {
+  background: #fffdf9;
+  border-color: var(--hub-border, #b4a38a);
+}
+
+.mod-jiexi .jx-ss-card.hit-key {
+  border-color: var(--hub-cinnabar, #a9372b);
+}
+
+.mod-jiexi .jx-ss-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.mod-jiexi .jx-ss-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.mod-jiexi .jx-ss-nature {
+  font-size: 0.68rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  white-space: nowrap;
+}
+
+.mod-jiexi .jx-ss-nature.good {
+  color: var(--hub-verdigris-deep, #244a3f);
+  border-color: var(--hub-verdigris, #386b5c);
+  background: rgba(56, 107, 92, 0.08);
+}
+
+.mod-jiexi .jx-ss-nature.bad {
+  color: var(--hub-cinnabar-deep, #7f251c);
+  border-color: var(--hub-cinnabar, #a9372b);
+  background: rgba(169, 55, 43, 0.08);
+}
+
+.mod-jiexi .jx-ss-branch {
+  margin-top: 0.28rem;
+  font-size: 0.78rem;
+  color: var(--hub-ink-2, #4a4237);
+}
+
+.mod-jiexi .jx-ss-matches {
+  margin-top: 0.34rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.mod-jiexi .jx-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.71rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 2px;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  background: var(--hub-paper, #f4ede0);
+  color: var(--hub-ink-2, #4a4237);
+}
+
+.mod-jiexi .jx-chip.key {
+  border-color: var(--hub-cinnabar, #a9372b);
+  background: rgba(169, 55, 43, 0.1);
+  color: var(--hub-cinnabar-deep, #7f251c);
+  font-weight: 700;
+}
+
+.mod-jiexi .jx-chip.good {
+  border-color: var(--hub-verdigris, #386b5c);
+  background: rgba(56, 107, 92, 0.1);
+  color: var(--hub-verdigris-deep, #244a3f);
+  font-weight: 700;
+}
+
+.mod-jiexi .jx-ss-meaning {
+  margin: 0.34rem 0 0;
+  font-size: 0.75rem;
+  color: var(--hub-ink-muted, #766c5f);
+  line-height: 1.46;
+}
+
+/* 4. 飞伏 */
+.mod-jiexi .jx-feifu-lead {
+  margin: 0 0 0.7rem;
+  font-size: 0.86rem;
+  color: var(--hub-ink-2, #4a4237);
+  line-height: 1.56;
+}
+
+.mod-jiexi .jx-feifu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.mod-jiexi .jx-feifu-card {
+  padding: 0.75rem 0.82rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  background: var(--hub-paper-light, #faf5eb);
+}
+
+.mod-jiexi .jx-feifu-card.is-target {
+  border-color: var(--hub-cinnabar, #a9372b);
+  background: #fffdf9;
+}
+
+.mod-jiexi .jx-ff-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.mod-jiexi .jx-ff-body {
+  margin-top: 0.36rem;
+  font-size: 0.8rem;
+  color: var(--hub-ink-2, #4a4237);
+  line-height: 1.52;
+}
+
+/* 5. 卦辞爻辞 & 6. 焦氏易林 */
+.mod-jiexi .jx-gua-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.mod-jiexi .jx-gua-single {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mod-jiexi .jx-classic-box {
+  padding: 0.8rem 0.88rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  background: var(--hub-paper-light, #faf5eb);
+}
+
+.mod-jiexi .jx-classic-k {
+  font-size: 0.74rem;
+  color: var(--hub-cinnabar, #a9372b);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mod-jiexi .jx-classic-text {
+  margin: 0.3rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--hub-ink, #1f1b16);
+}
+
+.mod-jiexi .jx-classic-xiang {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: var(--hub-ink-2, #4a4237);
+  line-height: 1.55;
+}
+
+.mod-jiexi .jx-classic-hint {
+  margin: 0.42rem 0 0;
+  padding-top: 0.38rem;
+  border-top: 1px dashed var(--hub-hairline, #cabda6);
+  font-size: 0.8rem;
+  color: var(--hub-verdigris-deep, #244a3f);
+  line-height: 1.5;
+}
+
+.mod-jiexi .jx-yao-list {
+  margin-top: 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mod-jiexi .jx-yilin-verse {
+  margin: 0.42rem 0;
+  font-size: 1.04rem;
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+  color: var(--hub-ink, #1f1b16);
+  font-weight: 600;
+}
+
+.mod-jiexi .jx-yilin-empty {
+  padding: 0.72rem 0.82rem;
+  border: 1px dashed var(--hub-border, #b4a38a);
+  background: var(--hub-paper-light, #faf5eb);
+  font-size: 0.82rem;
+  color: var(--hub-ink-2, #4a4237);
+  line-height: 1.56;
+}
+
+/* 7. 应期日历 */
+.mod-jiexi .jx-cal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.72rem;
+}
+
+.mod-jiexi .jx-cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--hub-ink-2, #4a4237);
+}
+
+.mod-jiexi .jx-leg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.24rem;
+  vertical-align: middle;
+}
+
+.mod-jiexi .jx-leg-dot.critical { background: var(--hub-cinnabar, #a9372b); }
+.mod-jiexi .jx-leg-dot.good { background: var(--hub-verdigris, #386b5c); }
+.mod-jiexi .jx-leg-dot.warn { background: var(--hub-bronze, #8b6a3b); }
+
+.mod-jiexi .jx-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.mod-jiexi .jx-day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.44rem 0.46rem;
+  border: 1px solid var(--hub-hairline, #cabda6);
+  background: var(--hub-paper-light, #faf5eb);
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 0;
+  color: inherit;
+  border-radius: 2px;
+}
+
+.mod-jiexi .jx-day-cell.level-critical {
+  border-color: var(--hub-cinnabar, #a9372b);
+  background: rgba(169, 55, 43, 0.06);
+}
+
+.mod-jiexi .jx-day-cell.level-good {
+  border-color: var(--hub-verdigris, #386b5c);
+  background: rgba(56, 107, 92, 0.06);
+}
+
+.mod-jiexi .jx-day-cell.level-warn {
+  border-color: var(--hub-bronze, #8b6a3b);
+  background: rgba(139, 106, 59, 0.06);
+}
+
+.mod-jiexi .jx-day-cell.selected {
+  outline: 2px solid var(--hub-ink, #1f1b16);
+  outline-offset: -1px;
+  background: #fffdf9;
+}
+
+.mod-jiexi .jx-day-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--hub-ink-muted, #766c5f);
+}
+
+.mod-jiexi .jx-day-gz {
+  margin-top: 0.14rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--hub-ink, #1f1b16);
+}
+
+.mod-jiexi .jx-day-lunar {
+  font-size: 0.68rem;
+  color: var(--hub-ink-muted, #766c5f);
+}
+
+.mod-jiexi .jx-day-tags {
+  margin-top: 0.26rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.18rem;
+}
+
+.mod-jiexi .jx-mini-tag {
+  font-size: 0.64rem;
+  line-height: 1.25;
+  padding: 0.06rem 0.24rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.mod-jiexi .jx-mini-tag.critical {
+  background: var(--hub-cinnabar, #a9372b);
+  color: #faf5eb;
+}
+
+.mod-jiexi .jx-mini-tag.good {
+  background: var(--hub-verdigris, #386b5c);
+  color: #faf5eb;
+}
+
+.mod-jiexi .jx-mini-tag.warn {
+  background: rgba(139, 106, 59, 0.2);
+  color: #5c411d;
+}
+
+.mod-jiexi .jx-mini-tag.neutral {
+  background: rgba(118, 108, 95, 0.15);
+  color: var(--hub-ink-2, #4a4237);
+}
+
+.mod-jiexi .jx-day-detail {
+  margin-top: 0.75rem;
+  padding: 0.78rem 0.88rem;
+  border: 1px solid var(--hub-border, #b4a38a);
+  background: #fffdf9;
+}
+
+.mod-jiexi .jx-day-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding-bottom: 0.36rem;
+  border-bottom: 1px dashed var(--hub-hairline, #cabda6);
+}
+
+.mod-jiexi .jx-day-detail-list {
+  margin: 0.45rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  color: var(--hub-ink-2, #4a4237);
+}
+
+.mod-jiexi .jx-note {
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  color: var(--hub-ink-muted, #766c5f);
+  line-height: 1.5;
+}
+
+.mod-jiexi .jx-error {
+  padding: 0.85rem;
+  border: 1px solid var(--hub-cinnabar, #a9372b);
+  background: rgba(169, 55, 43, 0.06);
+  color: var(--hub-cinnabar-deep, #7f251c);
+  font-size: 0.86rem;
+  margin-bottom: 0.9rem;
+}
+
+.mod-jiexi .jx-loading {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--hub-ink-muted, #766c5f);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .mod-jiexi .jx-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mod-jiexi .jx-field-wide {
+    grid-column: span 2;
+  }
+  .mod-jiexi .jx-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mod-jiexi .jx-three-grid,
+  .mod-jiexi .jx-shensha-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mod-jiexi .jx-cal-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mod-jiexi .jx-shell {
+    padding: 0.92rem 0.72rem 2.2rem;
+  }
+  .mod-jiexi .jx-section {
+    padding: 0.82rem 0.75rem;
+  }
+  .mod-jiexi .jx-form-grid,
+  .mod-jiexi .jx-three-grid,
+  .mod-jiexi .jx-shensha-grid,
+  .mod-jiexi .jx-feifu-list,
+  .mod-jiexi .jx-gua-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mod-jiexi .jx-field-wide {
+    grid-column: span 1;
+  }
+  .mod-jiexi .jx-cal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.34rem;
+  }
+  .mod-jiexi .jx-meter-wrap {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+}

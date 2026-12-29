@@ -17,8 +17,10 @@ liuyao-hub/
 │       ├── paipan/                   # 排盘实战（迁自 liuyao-paipan-ui/src）
 │       ├── wangshuai/                # 旺衰图鉴 3D（迁自 liuyao-wangshuai-visual/src）
 │       ├── quiz/                     # 题库 60 题（自 liuyao-quiz 拆解为 data/logic/css/index）
-│       └── model/                    # 装卦模型（自 liuyao-model 拆解为 data/logic/css/index）
-└── tests/                            # 四模块自动化测试（Vitest 一键运行）
+│       ├── model/                    # 装卦模型（自 liuyao-model 拆解为 data/logic/css/index）
+│       ├── cases/                    # 卦例研读
+│       └── jiexi/                    # 完整解析（七块：三处/力量账/神煞/飞伏/卦爻辞/焦氏易林/30日应期）
+└── tests/                            # 各模块自动化测试（Vitest 一键运行）
 ```
 
 ## 模块来源（源项目只读迁入，未修改原项目）
@@ -26,6 +28,7 @@ liuyao-hub/
 - **旺衰图鉴 3D**：`F:\hk\liuyao-wangshuai-visual\src` 与 `liuyao.test.ts`（默认甲戌旬空申酉、切离自动卸载释放 WebGL）
 - **题库闯关**：`F:\hk\liuyao-quiz\index.html`（拆解为独立 `data.ts`、`logic.ts`、`quiz.css`、`index.tsx`）
 - **装卦模型**：`F:\hk\liuyao-model\index.html`（拆解为独立 `data.ts`、`logic.ts`、`model.css`、`index.tsx`）
+- **完整解析**：原创自建 `src/modules/jiexi/`，复用 `paipan` 排盘核心与 `GUA_CI`/`XIANG_CI`/`YAO_CI` 公版《周易》原文；神煞 9 表按日干/日支通行口径自建并注明派别差异；解读与 64 卦白话提示全部原创撰写。《焦氏易林》采用四库全书本公版原文（维基文库固定修订转录），已收录默认首卦「谦林」61 条洁净条目（`谦之益`/`丰`/`既济` 含未转录缺字暂略）及 `乾之乾`、`坤之坤` 共 63 条；**其余条目（全本 4096 条）待分批补录**，未收录条目界面明确提示待补、不作编造。
 
 ## 如何新增模块
 1. 新建 `src/modules/<id>/index.tsx` 并默认导出 React 组件（样式建议包裹在 `.mod-<id>` 作用域下）。
